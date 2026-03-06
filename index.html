@@ -3,85 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Copiar Lista - Angelito</title>
+    <title>Copiar y Revelar - Angelito</title>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Arial', sans-serif;
             display: flex;
-            flex-direction: column;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             height: 100vh;
-            background-color: #f0f2f5;
+            background-color: #1a1a1a; /* Fondo oscuro tipo gaming */
+            color: white;
             margin: 0;
         }
 
-        .container {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        .card {
+            background: #2d2d2d;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             text-align: center;
-        }
-
-        .link-box {
-            background: #e9ecef;
-            padding: 10px;
-            border-radius: 5px;
-            border: 1px solid #ced4da;
-            margin-bottom: 20px;
-            font-family: monospace;
-            word-break: break-all;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid #00c3ff; /* Un azul tipo dibujo técnico */
         }
 
         button {
-            background-color: #007bff;
-            color: white;
+            background-color: #00c3ff;
+            color: #1a1a1a;
             border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
             cursor: pointer;
-            font-size: 16px;
-            transition: background 0.3s;
+            transition: transform 0.2s, background 0.3s;
         }
 
         button:hover {
-            background-color: #0056b3;
+            background-color: #0088bb;
+            transform: scale(1.05);
         }
 
-        .msg {
-            margin-top: 10px;
-            color: green;
-            font-size: 0.9rem;
-            display: none;
+        /* El contenedor del enlace empieza oculto */
+        #contenedor-enlace {
+            margin-top: 25px;
+            display: none; 
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .link-box {
+            background: #3d3d3d;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px dashed #00c3ff;
+            font-family: 'Courier New', Courier, monospace;
+            word-break: break-all;
+            color: #00ff88; /* Verde Neón */
+        }
+
+        .copiado-texto {
+            color: #aaa;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h2>Enlace de la Lista</h2>
-        <div class="link-box" id="enlace">https://mi-lista-de-roblox.com/item123</div>
-        
-        <button onclick="copiarAlPortapapeles()">Copiar Lista</button>
-        <p id="mensaje" class="msg">¡Copiado con éxito!</p>
+    <div class="card">
+        <button id="btnCopiar" onclick="copiarYRevelar()">COPIAR LISTA</button>
+
+        <div id="contenedor-enlace">
+            <p class="copiado-texto">¡Copiado al portapapeles! ✅</p>
+            <div class="link-box" id="enlace">http://181.224.255.210:8001/playlist.m3u8</div>
+        </div>
     </div>
 
     <script>
-        function copiarAlPortapapeles() {
-            // Obtenemos el texto del div
-            const texto = document.getElementById('enlace').innerText;
-            
-            // Usamos la API de portapapeles
-            navigator.clipboard.writeText(texto).then(() => {
-                // Mostramos el mensaje de confirmación
-                const mensaje = document.getElementById('mensaje');
-                mensaje.style.display = 'block';
+        function copiarYRevelar() {
+            // 1. Definimos el texto a copiar
+            const textoParaCopiar = document.getElementById('enlace').innerText;
+
+            // 2. Usamos la API para copiarlo
+            navigator.clipboard.writeText(textoParaCopiar).then(() => {
                 
-                // Lo ocultamos después de 2 segundos
-                setTimeout(() => {
-                    mensaje.style.display = 'none';
-                }, 2000);
+                // 3. Mostramos el contenedor del enlace
+                const contenedor = document.getElementById('contenedor-enlace');
+                contenedor.style.display = 'block';
+
+                // 4. Cambiamos el texto del botón por si quieren volver a darle
+                const boton = document.getElementById('btnCopiar');
+                boton.innerText = "¡LISTA COPIADA!";
+                boton.style.backgroundColor = "#00ff88"; // Cambia a verde al terminar
             });
         }
     </script>
